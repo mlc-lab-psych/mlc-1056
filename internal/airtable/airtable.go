@@ -72,14 +72,19 @@ func ProcessAirTable(airtable []AirtableRecord) (SavedData, error) {
 	categoryWordImage := "words_animate_Cat1.png"
 
 	categoryDisplay := map[int][][]string{
-		0: make([][]string, 2),
-		1: make([][]string, 2),
-		2: make([][]string, 2),
-		3: make([][]string, 2),
-		4: make([][]string, 2),
-		5: make([][]string, 2),
-		6: make([][]string, 2),
-		7: make([][]string, 2),
+		0:  make([][]string, 2),
+		1:  make([][]string, 2),
+		2:  make([][]string, 2),
+		3:  make([][]string, 2),
+		4:  make([][]string, 2),
+		5:  make([][]string, 2),
+		6:  make([][]string, 2),
+		7:  make([][]string, 2),
+		8:  make([][]string, 2),
+		9:  make([][]string, 2),
+		10: make([][]string, 2),
+		11: make([][]string, 2),
+		12: make([][]string, 2),
 	}
 
 	sort.Slice(airtable, func(i, j int) bool {

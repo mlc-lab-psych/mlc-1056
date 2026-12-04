@@ -227,7 +227,6 @@
             });
 
             let timeline = []
-            let instructions = []
 
             const welcome_block = {
                 type: jsPsychHtmlKeyboardResponse,
@@ -269,154 +268,68 @@
 
             timeline.push(block_start)
 
+            let instructions = []
+            let tests = []
+            let time;
+
             const block_0 = {
                 type: jsPsychHtmlKeyboardResponse,
                 choices: [" "],
-                stimulus:`<img src='/static/images/${cat_img}' style='max-width:500px;width:100%;height:auto;' alt="">` +
+                stimulus: `<img src='/static/images/${cat_img}' style='max-width:500px;width:100%;height:auto;' alt="">` +
                     `<p>Put a left finger on the D key for items that belong to the category <b>${category_displays[0][0]}</b>. <br/><br/>` +
                     `Put a right finger on the K key for items that belong to the category <b>${category_displays[0][1]}</b>. <br/><br/>` +
                     "Items will appear one at a time. <br/><br/>" +
                     "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
                     "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
-
-            timeline.push(block_0)
-
-            const block_00 = {
-                type: jsPsychHtmlKeyboardResponse,
-                choices: [" "],
-                stimulus: `<p>Use the D key for ${category_displays[0][0][1] ? `<b>` + category_displays[0][0][1] + `</b> and for <b>${category_displays[0][0][0]}. </b> ` : `<b>` + category_displays[0][0][0] + `</b>`} <br/><br/>` +
-                    `Use the K key for ${category_displays[0][1][1] ? `<b>` + category_displays[0][1][1] + `</b> and for <b>${category_displays[0][1][0]}</b>. ` : `<b>` + category_displays[0][1][0] + `</b>`}<br/><br/>` +
-                    "Each item belongs to only one category. <br/><br/>" +
-                    "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
-                    "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
-
-            instructions.push(block_00)
-
-            const block_1 = {
-                type: jsPsychHtmlKeyboardResponse,
-                choices: [" "],
-                stimulus: `<p>Use the D key for ${category_displays[1][0][1] ? `<b>` + category_displays[1][0][1] + `</b> and for <b>${category_displays[1][0][0]}. </b> ` : `<b>` + category_displays[1][0][0] + `</b>`} <br/><br/>` +
-                    `Use the K key for ${category_displays[1][1][1] ? `<b>` + category_displays[1][1][1] + `</b> and for <b>${category_displays[1][1][0]}</b>. ` : `<b>` + category_displays[1][1][0] + `</b>`}<br/><br/>` +
-                    "Each item belongs to only one category. <br/><br/>" +
-                    "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
-                    "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
-
-            instructions.push(block_1)
+            };
 
             const block_2 = {
                 type: jsPsychHtmlKeyboardResponse,
                 choices: [" "],
-                stimulus: `<p>Use the D key for ${category_displays[2][0][1] ? `<b>` + category_displays[2][0][1] + `</b> and for <b>${category_displays[2][0][0]}. </b> ` : `<b>` + category_displays[2][0][0] + `</b>`} <br/><br/>` +
-                    `Use the K key for ${category_displays[2][1][1] ? `<b>` + category_displays[2][1][1] + `</b> and for <b>${category_displays[2][1][0]}</b>. ` : `<b>` + category_displays[2][1][0] + `</b>`}<br/><br/>` +
-                    "Each item belongs to only one category. <br/><br/>" +
-                    "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
-                    "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
-
-            instructions.push(block_2)
+                stimulus: `<p>Now you will see a series of pictures instead of words.<br/><br/> Consider the type of entity that is shown in each picture. Use the D & K keys to decide whether this entity goes best with the Category 1 words or the Category 2 words. <br/><br/>You will not receive feedback on these trials, as there is no right answer. <br/><br/>You do NOT need to evenly split the pictures across the two categories (i.e., you do not need to split them 50/50). <br/><br/><br/>Press the <b>space bar</b> when you are ready to start.</p>`
+            };
 
             const block_3 = {
                 type: jsPsychHtmlKeyboardResponse,
                 choices: [" "],
-                stimulus: `<p>Use the D key for ${category_displays[3][0][1] ? `<b>` + category_displays[3][0][1] + `</b> and for <b>${category_displays[3][0][0]}. </b> ` : `<b>` + category_displays[3][0][0] + `</b>`} <br/><br/>` +
-                    `Use the K key for ${category_displays[3][1][1] ? `<b>` + category_displays[3][1][1] + `</b> and for <b>${category_displays[3][1][0]}</b>. ` : `<b>` + category_displays[3][1][0] + `</b>`}<br/><br/>` +
-                    "Each item belongs to only one category. <br/><br/>" +
-                    "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
-                    "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
+                stimulus: `<p>You will continue sorting words and pictures for the remainder of the task.
+                    <br/><br/>For the words, sort them as you have been instructed into Category 1 words and Category 2 words. You will continue receiving feedback on these trials.
+                    <br/><br/>For each image, decide whether this image should be grouped with the Category 1 or Category 2 words. You will not receive feedback.
+                    <br/><br/><br/>Press the <b>space bar</b> when you are ready to start.</p>`
+            };
 
-            instructions.push(block_3)
+            instructions.push(block_0, block_2, block_3)
 
-            const block_4 = {
-                type: jsPsychHtmlKeyboardResponse,
-                choices: [" "],
-                stimulus: `<p>Use the D key for ${category_displays[4][0][1] ? `<b>` + category_displays[4][0][1] + `</b> and for <b>${category_displays[4][0][0]}. </b> ` : `<b>` + category_displays[4][0][0] + `</b>`} <br/><br/>` +
-                    `Use the K key for ${category_displays[4][1][1] ? `<b>` + category_displays[4][1][1] + `</b> and for <b>${category_displays[4][1][0]}</b>. ` : `<b>` + category_displays[4][1][0] + `</b>`}<br/><br/>` +
-                    "Each item belongs to only one category. <br/><br/>" +
-                    "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
-                    "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
-
-            instructions.push(block_4)
-
-            const block_5 = {
-                type: jsPsychHtmlKeyboardResponse,
-                choices: [" "],
-                stimulus: `<p><b>Watch out, the labels have changed position!</b> <br/><br/>` + 
-                    `<p>Use the D key for ${category_displays[5][0][1] ? `<b>` + category_displays[5][0][1] + `</b> and for <b>${category_displays[5][0][0]}. </b> ` : `<b>` + category_displays[5][0][0] + `</b>`} <br/><br/>` +
-                    `Use the K key for ${category_displays[5][1][1] ? `<b>` + category_displays[5][1][1] + `</b> and for <b>${category_displays[5][1][0]}</b>. ` : `<b>` + category_displays[5][1][0] + `</b>`}<br/><br/>` +
-                    "Each item belongs to only one category. <br/><br/>" +
-                    "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
-                    "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
-
-            instructions.push(block_5)
-
-            const block_6 = {
-                type: jsPsychHtmlKeyboardResponse,
-                choices: [" "],
-                stimulus: `<p>Use the D key for ${category_displays[6][0][1] ? `<b>` + category_displays[6][0][1] + `</b> and for <b>${category_displays[6][0][0]}. </b> ` : `<b>` + category_displays[6][0][0] + `</b>`} <br/><br/>` +
-                    `Use the K key for ${category_displays[6][1][1] ? `<b>` + category_displays[6][1][1] + `</b> and for <b>${category_displays[6][1][0]}</b>. ` : `<b>` + category_displays[6][1][0] + `</b>`}<br/><br/>` +
-                    "Each item belongs to only one category. <br/><br/>" +
-                    "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
-                    "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
-
-            instructions.push(block_6)
-
-            const block_7 = {
-                type: jsPsychHtmlKeyboardResponse,
-                choices: [" "],
-                stimulus: `<p>Use the D key for ${category_displays[7][0][1] ? `<b>` + category_displays[7][0][1] + `</b> and for <b>${category_displays[7][0][0]}. </b> ` : `<b>` + category_displays[7][0][0] + `</b>`} <br/><br/>` +
-                    `Use the K key for ${category_displays[7][1][1] ? `<b>` + category_displays[7][1][1] + `</b> and for <b>${category_displays[7][1][0]}</b>. ` : `<b>` + category_displays[7][1][0] + `</b>`}<br/><br/>` +
-                    "Each item belongs to only one category. <br/><br/>" +
-                    "If you make a mistake, a red X will appear. Press the correct key to continue. Go as fast as you can while being accurate. <br/><br/><br/><br/>" +
-                    "Press the <b>space bar</b> when you are ready to start.</p>"
-            }
-
-            instructions.push(block_7)
-            let time;
-
-            const test_0 = {
+            const test_image = {
                 type: jsPsychIatHtml,
-                stim_key_association: jsPsych.timelineVariable('association'),
+                stim_key_association: 'left',
                 html_when_wrong: '<span style="color: red; font-size: 80px">X</span>',
-                bottom_instructions: '<p>If you press the wrong key, a red X will appear. Press the correct key to continue</p>',
+                bottom_instructions: '',
                 stimulus: jsPsych.timelineVariable('stimulus'),
                 stimulus_duration: 1000,
-                force_correct_key_press: true,
-                display_feedback: true,
+                force_correct_key_press: false,
+                display_feedback: false,
                 trial_duration: 3000,
                 left_category_key: 'd',
                 right_category_key: 'k',
                 left_category_label: category_displays[0][0],
                 right_category_label: category_displays[0][1],
                 response_ends_trial: true,
-                data:{
-                    trial:jsPsych.timelineVariable('trial'),
-                    block:jsPsych.timelineVariable('block'),
-                    trial_type_airtable:jsPsych.timelineVariable('trial_type'),
-                    stimulus_type:jsPsych.timelineVariable('stimulus_type'),
-                    item:jsPsych.timelineVariable('item'),
-                    category:jsPsych.timelineVariable('category'),
-                    category_display:jsPsych.timelineVariable('category_display'),
-                    stimulus:jsPsych.timelineVariable('stimulus'),
-                    correct_key:jsPsych.timelineVariable('correct_key'),
-                    order:jsPsych.timelineVariable('order'),
+                data: {
+                    trial: jsPsych.timelineVariable('trial'),
+                    block: jsPsych.timelineVariable('block'),
+                    trial_type_airtable: jsPsych.timelineVariable('trial_type'),
+                    stimulus_type: jsPsych.timelineVariable('stimulus_type'),
+                    item: jsPsych.timelineVariable('item'),
+                    category: jsPsych.timelineVariable('category'),
+                    stimulus: jsPsych.timelineVariable('stimulus'),
+                    order: jsPsych.timelineVariable('order'),
                 },
-                on_start: function(test_1){
-                    time = Date.now()
-                },
-                on_finish: function(data){
-                    data['rt_correct_response'] = Date.now() - time
-                    time = 0
-                }
+                on_start: () => { time = Date.now() },
+                on_finish: (data) => { data.rt_correct_response = Date.now() - time; time = 0 },
             };
 
-            const test_1 = {
+            const makeWordTest = (i) => ({
                 type: jsPsychIatHtml,
                 stim_key_association: jsPsych.timelineVariable('association'),
                 html_when_wrong: '<span style="color: red; font-size: 80px">X</span>',
@@ -428,257 +341,40 @@
                 trial_duration: 3000,
                 left_category_key: 'd',
                 right_category_key: 'k',
-                left_category_label: category_displays[1][0],
-                right_category_label: category_displays[1][1],
+                left_category_label: category_displays[i][0],
+                right_category_label: category_displays[i][1],
                 response_ends_trial: true,
-                data:{
-                    trial:jsPsych.timelineVariable('trial'),
-                    block:jsPsych.timelineVariable('block'),
-                    trial_type_airtable:jsPsych.timelineVariable('trial_type'),
-                    stimulus_type:jsPsych.timelineVariable('stimulus_type'),
-                    item:jsPsych.timelineVariable('item'),
-                    category:jsPsych.timelineVariable('category'),
-                    category_display:jsPsych.timelineVariable('category_display'),
-                    stimulus:jsPsych.timelineVariable('stimulus'),
-                    correct_key:jsPsych.timelineVariable('correct_key'),
-                    order:jsPsych.timelineVariable('order'),
+                data: {
+                    trial: jsPsych.timelineVariable('trial'),
+                    block: jsPsych.timelineVariable('block'),
+                    trial_type_airtable: jsPsych.timelineVariable('trial_type'),
+                    stimulus_type: jsPsych.timelineVariable('stimulus_type'),
+                    item: jsPsych.timelineVariable('item'),
+                    category: jsPsych.timelineVariable('category'),
+                    category_display: jsPsych.timelineVariable('category_display'),
+                    stimulus: jsPsych.timelineVariable('stimulus'),
+                    correct_key: jsPsych.timelineVariable('correct_key'),
+                    order: jsPsych.timelineVariable('order'),
                 },
-                on_start: function(test_1){
-                    time = Date.now()
-                },
-                on_finish: function(data){
-                    data['rt_correct_response'] = Date.now() - time
-                    time = 0
-                }
-            };
-
-            const test_2 = {
-                type: jsPsychIatHtml,
-                stim_key_association: jsPsych.timelineVariable('association'),
-                html_when_wrong: '<span style="color: red; font-size: 80px">X</span>',
-                bottom_instructions: '<p>If you press the wrong key, a red X will appear. Press the correct key to continue</p>',
-                stimulus: jsPsych.timelineVariable('stimulus'),
-                stimulus_duration: 1000,
-                force_correct_key_press: true,
-                display_feedback: true,
-                trial_duration: 3000, //Only if display_feedback is false
-                left_category_key: 'd',
-                right_category_key: 'k',
-                left_category_label: category_displays[2][0],
-                right_category_label: category_displays[2][1],
-                response_ends_trial: true,
-                data:{
-                    trial:jsPsych.timelineVariable('trial'),
-                    block:jsPsych.timelineVariable('block'),
-                    trial_type_airtable:jsPsych.timelineVariable('trial_type'),
-                    stimulus_type:jsPsych.timelineVariable('stimulus_type'),
-                    item:jsPsych.timelineVariable('item'),
-                    category:jsPsych.timelineVariable('category'),
-                    category_display:jsPsych.timelineVariable('category_display'),
-                    stimulus:jsPsych.timelineVariable('stimulus'),
-                    correct_key:jsPsych.timelineVariable('correct_key'),
-                    order:jsPsych.timelineVariable('order')
-                },
-                on_start: function(test_2){
-                    time = Date.now()
-                },
-                on_finish: function(data){
-                    data['rt_correct_response'] = Date.now() - time
-                    time = 0
-                }
-            };
-
-            const test_3 = {
-                type: jsPsychIatHtml,
-                stim_key_association: jsPsych.timelineVariable('association'),
-                html_when_wrong: '<span style="color: red; font-size: 80px">X</span>',
-                bottom_instructions: '<p>If you press the wrong key, a red X will appear. Press the correct key to continue</p>',
-                stimulus: jsPsych.timelineVariable('stimulus'),
-                stimulus_duration: 1000,
-                force_correct_key_press: true,
-                display_feedback: true,
-                trial_duration: 3000, //Only if display_feedback is false
-                left_category_key: 'd',
-                right_category_key: 'k',
-                left_category_label: category_displays[3][0],
-                right_category_label: category_displays[3][1],
-                response_ends_trial: true,
-                data:{
-                    trial:jsPsych.timelineVariable('trial'),
-                    block:jsPsych.timelineVariable('block'),
-                    trial_type_airtable:jsPsych.timelineVariable('trial_type'),
-                    stimulus_type:jsPsych.timelineVariable('stimulus_type'),
-                    item:jsPsych.timelineVariable('item'),
-                    category:jsPsych.timelineVariable('category'),
-                    category_display:jsPsych.timelineVariable('category_display'),
-                    stimulus:jsPsych.timelineVariable('stimulus'),
-                    correct_key:jsPsych.timelineVariable('correct_key'),
-                    order:jsPsych.timelineVariable('order')
-                },
-                on_start: function(test_3){
-                    time = Date.now()
-                },
-                on_finish: function(data){
-                    data['rt_correct_response'] = Date.now() - time
-                    time = 0
-                }
-            };
-
-            const test_4 = {
-                type: jsPsychIatHtml,
-                stim_key_association: jsPsych.timelineVariable('association'),
-                html_when_wrong: '<span style="color: red; font-size: 80px">X</span>',
-                bottom_instructions: '<p>If you press the wrong key, a red X will appear. Press the correct key to continue</p>',
-                stimulus: jsPsych.timelineVariable('stimulus'),
-                stimulus_duration: 1000,
-                force_correct_key_press: true,
-                display_feedback: true,
-                trial_duration: 3000, //Only if display_feedback is false
-                left_category_key: 'd',
-                right_category_key: 'k',
-                left_category_label: category_displays[4][0],
-                right_category_label: category_displays[4][1],
-                response_ends_trial: true,
-                data:{
-                    trial:jsPsych.timelineVariable('trial'),
-                    block:jsPsych.timelineVariable('block'),
-                    trial_type_airtable:jsPsych.timelineVariable('trial_type'),
-                    stimulus_type:jsPsych.timelineVariable('stimulus_type'),
-                    item:jsPsych.timelineVariable('item'),
-                    category:jsPsych.timelineVariable('category'),
-                    category_display:jsPsych.timelineVariable('category_display'),
-                    stimulus:jsPsych.timelineVariable('stimulus'),
-                    correct_key:jsPsych.timelineVariable('correct_key'),
-                    order:jsPsych.timelineVariable('order')
-                },
-                on_start: function(test_3){
-                    time = Date.now()
-                },
-                on_finish: function(data){
-                    data['rt_correct_response'] = Date.now() - time
-                    time = 0
-                }
-            };
-
-            const test_5 = {
-                type: jsPsychIatHtml,
-                stim_key_association: jsPsych.timelineVariable('association'),
-                html_when_wrong: '<span style="color: red; font-size: 80px">X</span>',
-                bottom_instructions: '<p>If you press the wrong key, a red X will appear. Press the correct key to continue</p>',
-                stimulus: jsPsych.timelineVariable('stimulus'),
-                stimulus_duration: 1000,
-                force_correct_key_press: true,
-                display_feedback: true,
-                trial_duration: 3000, //Only if display_feedback is false
-                left_category_key: 'd',
-                right_category_key: 'k',
-                left_category_label: category_displays[5][0],
-                right_category_label: category_displays[5][1],
-                response_ends_trial: true,
-                data:{
-                    trial:jsPsych.timelineVariable('trial'),
-                    block:jsPsych.timelineVariable('block'),
-                    trial_type_airtable:jsPsych.timelineVariable('trial_type'),
-                    stimulus_type:jsPsych.timelineVariable('stimulus_type'),
-                    item:jsPsych.timelineVariable('item'),
-                    category:jsPsych.timelineVariable('category'),
-                    category_display:jsPsych.timelineVariable('category_display'),
-                    stimulus:jsPsych.timelineVariable('stimulus'),
-                    correct_key:jsPsych.timelineVariable('correct_key'),
-                    order:jsPsych.timelineVariable('order')
-                },
-                on_start: function(test_3){
-                    time = Date.now()
-                },
-                on_finish: function(data){
-                    data['rt_correct_response'] = Date.now() - time
-                    time = 0
-                }
-            };
-            
-
-            const test_6 = {
-                type: jsPsychIatHtml,
-                stim_key_association: jsPsych.timelineVariable('association'),
-                html_when_wrong: '<span style="color: red; font-size: 80px">X</span>',
-                bottom_instructions: '<p>If you press the wrong key, a red X will appear. Press the correct key to continue</p>',
-                stimulus: jsPsych.timelineVariable('stimulus'),
-                stimulus_duration: 1000,
-                force_correct_key_press: true,
-                display_feedback: true,
-                trial_duration: 3000, //Only if display_feedback is false
-                left_category_key: 'd',
-                right_category_key: 'k',
-                left_category_label: category_displays[6][0],
-                right_category_label: category_displays[6][1],
-                response_ends_trial: true,
-                data:{
-                    trial:jsPsych.timelineVariable('trial'),
-                    block:jsPsych.timelineVariable('block'),
-                    trial_type_airtable:jsPsych.timelineVariable('trial_type'),
-                    stimulus_type:jsPsych.timelineVariable('stimulus_type'),
-                    item:jsPsych.timelineVariable('item'),
-                    category:jsPsych.timelineVariable('category'),
-                    category_display:jsPsych.timelineVariable('category_display'),
-                    stimulus:jsPsych.timelineVariable('stimulus'),
-                    correct_key:jsPsych.timelineVariable('correct_key'),
-                    order:jsPsych.timelineVariable('order')
-                },
-                on_start: function(test_3){
-                    time = Date.now()
-                },
-                on_finish: function(data){
-                    data['rt_correct_response'] = Date.now() - time
-                    time = 0
-                }
-            };
-
-            const test_7 = {
-                type: jsPsychIatHtml,
-                stim_key_association: jsPsych.timelineVariable('association'),
-                html_when_wrong: '<span style="color: red; font-size: 80px">X</span>',
-                bottom_instructions: '<p>If you press the wrong key, a red X will appear. Press the correct key to continue</p>',
-                stimulus: jsPsych.timelineVariable('stimulus'),
-                stimulus_duration: 1000,
-                force_correct_key_press: true,
-                display_feedback: true,
-                trial_duration: 3000, //Only if display_feedback is false
-                left_category_key: 'd',
-                right_category_key: 'k',
-                left_category_label: category_displays[7][0],
-                right_category_label: category_displays[7][1],
-                response_ends_trial: true,
-                data:{
-                    trial:jsPsych.timelineVariable('trial'),
-                    block:jsPsych.timelineVariable('block'),
-                    trial_type_airtable:jsPsych.timelineVariable('trial_type'),
-                    stimulus_type:jsPsych.timelineVariable('stimulus_type'),
-                    item:jsPsych.timelineVariable('item'),
-                    category:jsPsych.timelineVariable('category'),
-                    category_display:jsPsych.timelineVariable('category_display'),
-                    stimulus:jsPsych.timelineVariable('stimulus'),
-                    correct_key:jsPsych.timelineVariable('correct_key'),
-                    order:jsPsych.timelineVariable('order')
-                },
-                on_start: function(test_3){
-                    time = Date.now()
-                },
-                on_finish: function(data){
-                    data['rt_correct_response'] = Date.now() - time
-                    time = 0
-                }
-            };
-                        
-            const tests = [test_0, test_1, test_2, test_3, test_4, test_5, test_6, test_7]
+                on_start: () => { time = Date.now() },
+                on_finish: (data) => { data.rt_correct_response = Date.now() - time; time = 0 },
+            });
 
             for (let i = 0; i < test_stimuli.length; i++) {
-                timeline.push(instructions[i]);
-                let test_procedure = {
+                tests.push(i % 2 === 0 ? makeWordTest(i) : test_image)
+            }
+
+            for (let i = 0; i < test_stimuli.length; i++) {
+                if (i < instructions.length) {
+                    timeline.push(instructions[i]);
+                }
+                timeline.push({
                     timeline: [tests[i]],
                     timeline_variables: test_stimuli[i]
-                };
-                timeline.push(test_procedure);
+                });
             }
+
+
 
             const thanking = {
                 type: jsPsychHtmlKeyboardResponse,
@@ -920,6 +616,17 @@
             }
 
             timeline.push(demographic_four)
+
+            const demographic_five = {
+                type: jsPsychSurveyHtmlForm,
+                html: `
+                    <label style="font-weight: bold" for="judgement">What was your approach to sorting the pictures with the Category 1 vs. Category 2 words?</label><br>
+                    <input class="demo-input" placeholder="Comments here" type="text" id="judgement" name="judgement" required>
+                `,
+                button_label: 'Continue'
+            }
+
+            timeline.push(demographic_five)
 
             const comment_block = {
                 type: jsPsychSurveyHtmlForm,

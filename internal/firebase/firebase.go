@@ -46,7 +46,7 @@ func PushToDatabase(ctx context.Context, cleanedData []map[string]any) error {
 		logging.Logger.WithFields(logrus.Fields{"error": err, "module": "firebase", "method": "PushToDatabase"}).Warn("error generating the UUID7")
 	}
 
-	err = database.NewRef(fmt.Sprintf("mlc1056/users/new/%s", id.String())).Set(ctx, cleanedData)
+	err = database.NewRef(fmt.Sprintf("mlc1057/users/new/%s", id.String())).Set(ctx, cleanedData)
 
 	return err
 }
